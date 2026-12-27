@@ -4,23 +4,24 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Hussein Parpia</title>
-  <meta name="description" content="Hussein Parpia is a Senior Software Developer in the Toronto area. He builds web apps for brewing coffee, baking bread and lifting weights.">
+  <meta name="description" content="Kahawa, Dough Calculator, Benchmate and Last Card: apps by Hussein Parpia, a senior software developer in the Toronto area.">
   <link rel="canonical" href="https://hparpia.com/">
   <meta name="theme-color" content="#fbf9f8" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0f0d0b" media="(prefers-color-scheme: dark)">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://hparpia.com/">
   <meta property="og:title" content="Hussein Parpia">
-  <meta property="og:description" content="Web apps for brewing coffee, baking bread and lifting weights.">
+  <meta property="og:description" content="The morning cup. The weekend loaf. The next lift. The last card.">
   <meta property="og:image" content="https://hparpia.com/share.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Hussein Parpia, with the icons of Kahawa, Dough Calculator and Benchmate">
+  <meta property="og:image:alt" content="Hussein Parpia, with the icons of Kahawa, Dough Calculator, Benchmate and Last Card">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="stylesheet" href="/styles.css">
+  <script src="/scroll.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -39,21 +40,27 @@
   </header>
 
   <main id="main">
-    <div class="opening wrap">
-      <h1>Hussein Parpia</h1>
-      <p class="lead">I build web apps for brewing coffee, baking bread and lifting weights.</p>
-      <ul class="apps">
-        <li><a class="app" href="https://kahawa.hparpia.com"><img src="/images/icon-kahawa.svg" width="208" height="208" alt="">Kahawa</a></li>
-        <li><a class="app" href="https://www.blockchainbaker.ca"><img src="/images/icon-dough.svg" width="208" height="208" alt="">Dough Calculator</a></li>
-        <!-- Benchmate: make this a link to https://pr.hparpia.com once that site works. -->
-        <li><span class="app"><img src="/images/icon-benchmate.svg" width="208" height="208" alt="">Benchmate <small>Coming soon</small></span></li>
-      </ul>
+    <div class="opening scene">
+      <div class="wrap">
+        <h1>Hussein Parpia</h1>
+        <p class="lead"><span>The morning cup. The weekend loaf.</span> <span>The next lift. The last card.</span></p>
+        <p class="byline">Apps by a senior software developer in the Toronto area.</p>
+        <ul class="apps">
+          <li><a class="app" href="https://kahawa.hparpia.com"><img src="/images/icon-kahawa.svg" width="208" height="208" alt="">Kahawa</a></li>
+          <li><a class="app" href="https://www.blockchainbaker.ca"><img src="/images/icon-dough.svg" width="208" height="208" alt="">Dough Calculator</a></li>
+          <!-- Benchmate: make this a link to https://pr.hparpia.com once that site works. -->
+          <li><span class="app"><img src="/images/icon-benchmate.svg" width="208" height="208" alt="">Benchmate <small>Coming soon</small></span></li>
+          <li><a class="app" href="https://lastcard.hparpia.com"><img src="/images/icon-lastcard.svg" width="208" height="208" alt="">Last Card</a></li>
+        </ul>
+      </div>
     </div>
 
-    <div id="projects">
-      <section class="project kahawa" aria-labelledby="kahawa">
-        <div class="wrap">
-          <div>
+    <div class="projects scene" id="projects">
+      <div class="ground"><div class="backdrop"></div></div>
+
+      <section class="project scene kahawa" aria-labelledby="kahawa">
+        <div class="stage wrap">
+          <div class="copy">
             <h2 id="kahawa">Kahawa plans your next cup.</h2>
             <p class="lead">Log how a pour-over tasted, and it suggests the grind to try next.</p>
             <a class="button" href="https://kahawa.hparpia.com">Open Kahawa</a>
@@ -67,9 +74,9 @@
         </div>
       </section>
 
-      <section class="project dough" aria-labelledby="dough">
-        <div class="wrap">
-          <div>
+      <section class="project scene dough" aria-labelledby="dough">
+        <div class="stage wrap">
+          <div class="copy">
             <h2 id="dough">Dough Calculator does the math.</h2>
             <p class="lead">Enter a flour or dough weight, and it gives you every ingredient in grams.</p>
             <a class="button" href="https://www.blockchainbaker.ca">Open Dough Calculator</a>
@@ -83,11 +90,11 @@
         </div>
       </section>
 
-      <section class="project benchmate" aria-labelledby="benchmate">
-        <div class="wrap">
-          <div>
-            <h2 id="benchmate">Benchmate remembers your best lifts.</h2>
-            <p class="lead">Log a lift between sets, even with no signal, and see your best for each exercise.</p>
+      <section class="project scene benchmate" aria-labelledby="benchmate">
+        <div class="stage wrap">
+          <div class="copy">
+            <h2 id="benchmate">Benchmate keeps your best lifts.</h2>
+            <p class="lead">Log a lift between sets, even with no signal.</p>
             <!-- Replace with <a class="button" href="https://pr.hparpia.com">Open Benchmate</a> once that site works. -->
             <p class="soon">Coming soon</p>
           </div>
@@ -95,6 +102,21 @@
             <picture>
               <source srcset="/images/benchmate-dark.webp" media="(prefers-color-scheme: dark)">
               <img src="/images/benchmate-light.webp" width="780" height="1688" loading="lazy" decoding="async" alt="Benchmate’s Records screen: the best weight and reps for ten exercises, from back squat to Romanian deadlift.">
+            </picture>
+          </div>
+        </div>
+      </section>
+
+      <section class="project scene lastcard" aria-labelledby="lastcard">
+        <div class="stage wrap">
+          <div class="copy">
+            <h2 id="lastcard">Last Card is a duel for two.</h2>
+            <p class="lead">Match suit or rank, and call your last card before you play it.</p>
+            <a class="button" href="https://lastcard.hparpia.com">Open Last Card</a>
+          </div>
+          <div class="phone">
+            <picture>
+              <img src="/images/lastcard.webp" width="780" height="1688" loading="lazy" decoding="async" alt="A Last Card game in play: the two of spades face up beside the deck, and a hand of four cards.">
             </picture>
           </div>
         </div>
