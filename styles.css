@@ -1,7 +1,7 @@
 /* Hallmark · shape: Four Shopfronts · genre: modern-minimal · theme: custom · job: try · idea: "each app gets one full screen in its own colour" · vibe: "large type, calm, one idea a screen"
  * paper: oklch(98.5% 0.003 60) · accent: none on neutral screens, the app's own colour on its screen · display: system-ui · body: system-ui · hero: name at full size over a row of app icons · nav: name left, three links right · footer: contact links at section size · imagery: the product, captured · signature: one phone at a time rises on a ground that turns into the next app's colour
  * axes: light/system-sans/warm · posture: full palette · contrast: pass · fold: pass · modes: light+dark · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H5 E4 S4 R5 V4 · weakest: S, a name and a line could be anyone; the sentence names the four moments the apps are for */
+/* Hallmark · pre-emit critique: P4 H5 E4 S4 R5 V4 · weakest: S, a name and a line could be anyone; the sentence is the owner's own */
 /* Hallmark · waive 47b · one phone frame per project screen, a real screenshot in each · the brief asks for a phone on every project screen */
 /* Hallmark · waive 77 · the opening holds the name, one sentence and four app icons · the brief fixes the opening to a name and its icon row */
 
@@ -164,9 +164,7 @@ p { text-wrap: pretty; }
   padding-block: var(--space-xl) var(--space-2xl);
 }
 .lead { max-width: 34ch; font-size: var(--text-lead); line-height: 1.4; }
-.opening .lead { max-width: 32ch; margin-top: var(--space-lg); }
-.opening .lead span { display: block; }
-.byline { margin-top: var(--space-xs); color: var(--color-muted); }
+.opening .lead { max-width: 48ch; margin-top: var(--space-lg); }
 
 .apps {
   display: grid;
