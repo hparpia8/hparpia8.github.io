@@ -1,0 +1,629 @@
+:root {
+  color-scheme: light dark;
+
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-md: 1.0625rem;
+  --text-lead: clamp(1.25rem, 0.6vw + 1.1rem, 1.625rem);
+  --text-section: clamp(min(2.5rem, 12vw), 4vw + 1.25rem, 4.75rem);
+  --text-display: clamp(min(3.25rem, 16vw), 6vw + 1.5rem, 6rem);
+
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+  --space-3xl: 96px;
+  --space-nav: clamp(8px, 3vw, 32px);
+  --space-section: clamp(72px, 10vw, 144px);
+  --gutter: clamp(20px, 5vw, 64px);
+  --container: 1200px;
+  --bar-height: 56px;
+  --screen: calc(100svh - var(--bar-height));
+  --z-bar: 300;
+
+  --opening-ground: #fbf5ec;
+  --opening-ink: #1f1812;
+  --opening-muted: #665b51;
+
+  --color-paper: oklch(98.5% 0.003 60);
+  --color-ink: oklch(22% 0.008 60);
+  --color-muted: oklch(47% 0.01 60);
+  --color-rule: oklch(88% 0.006 60);
+  --color-logo: #000;
+
+  /* App colours, taken from each app's own icon and tokens. */
+  --kahawa-screen: #fff6e9;
+  --kahawa-ground: #e4572e;
+  --kahawa-ink: #1f1812;
+  --dough-screen: #e3b27a;
+  --dough-ground: #e3b27a;
+  --dough-ink: #341c10;
+  --benchmate-screen: #ffffff;
+  --benchmate-ground: #ffcb1f;
+  --benchmate-ink: #14130f;
+  --lastcard-screen: #111827;
+  --lastcard-ground: #1f2937;
+  --lastcard-ink: #f9fafb;
+
+  --color-frame: oklch(20% 0.006 60);
+  --shadow-phone: 0 24px 48px -16px oklch(20% 0.02 60 / 0.35);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-paper: oklch(16% 0.006 60);
+    --color-ink: oklch(95% 0.005 60);
+    --color-muted: oklch(74% 0.01 60);
+    --color-rule: oklch(32% 0.008 60);
+    --color-logo: #fff;
+
+    --kahawa-screen: #2b231c;
+    --kahawa-ground: #a9411c;
+    --kahawa-ink: #fff6e9;
+    --dough-screen: #633620;
+    --dough-ground: #633620;
+    --dough-ink: #f7d9b0;
+    --benchmate-screen: #1d1c19;
+    --benchmate-ground: #26241d;
+    --benchmate-ink: #ffcb1f;
+
+    --color-frame: oklch(11% 0.004 60);
+    --shadow-phone: 0 0 0 1px oklch(100% 0 0 / 0.14);
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  overflow-x: clip;
+  scroll-padding-top: var(--bar-height);
+  scrollbar-color: var(--color-muted) var(--color-paper);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font: 400 var(--text-md)/1.5 var(--font);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, p, ul, dl, dd { margin: 0; }
+ul { padding: 0; list-style: none; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+::selection { background: var(--color-ink); color: var(--color-paper); }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+
+h1, h2 {
+  min-width: 0;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+h1 { font-size: var(--text-display); line-height: 1; }
+h2 { font-size: var(--text-section); line-height: 1.05; }
+p { text-wrap: pretty; }
+
+.wrap {
+  width: 100%;
+  max-width: calc(var(--container) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.skip {
+  position: absolute;
+  inset-inline-start: var(--space-md);
+  z-index: calc(var(--z-bar) + 1);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--color-ink);
+  color: var(--color-paper);
+  transform: translateY(-200%);
+}
+.skip:focus { transform: none; outline-color: var(--color-ink); }
+
+/* Bar */
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-bar);
+  background: var(--color-paper);
+}
+.bar .wrap,
+.bar ul { display: flex; align-items: center; }
+.bar .wrap { flex-wrap: wrap; justify-content: space-between; gap: 0 var(--space-sm); min-height: var(--bar-height); }
+.bar ul { flex-wrap: wrap; gap: 0 var(--space-nav); }
+.bar a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  font-size: var(--text-sm);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.bar .name { justify-content: flex-start; font-weight: 600; }
+.bar li a { color: var(--color-muted); }
+
+.lead { max-width: 34ch; font-size: var(--text-lead); line-height: 1.4; }
+
+/* Opening
+   Six objects around the name, always on cream: their black parts would vanish
+   on a dark ground. Object positions and sizes are in --u, one hundredth of the
+   artwork's width; --x runs 0 to 100 across, --y 0 (top) to 1 (bottom). */
+.opening {
+  color-scheme: light;
+  --color-ink: var(--opening-ink);
+  background: var(--opening-ground);
+  color: var(--opening-ink);
+}
+.at-opening .bar {
+  --color-paper: var(--opening-ground);
+  --color-ink: var(--opening-ink);
+  --color-muted: var(--opening-muted);
+  color: var(--opening-ink);
+}
+.bar { transition: background-color 200ms ease-out; }
+
+.pin {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: calc(min(1vw, var(--screen) * 0.006) * 7);
+  min-height: var(--screen);
+  padding: var(--space-sm) var(--gutter) max(22px, 3svh);
+  overflow: clip;
+}
+.art { position: relative; flex: 1 0 200px; margin-inline: calc(var(--gutter) * -1); container-type: size; pointer-events: none; }
+.intro h1 { font-size: clamp(3.4rem, min(19vw, 13svh), 7.5rem); line-height: 0.92; letter-spacing: -0.045em; }
+.intro h1 span { display: block; }
+.intro .lead { max-width: 24em; margin-top: 14px; font-size: 1.125rem; }
+
+.apps { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 18px; }
+.app { position: relative; display: block; border-radius: 14px; }
+.app img { width: 56px; height: 56px; }
+.label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.o {
+  --u: min(1cqw, 1.12cqh);
+  position: absolute;
+  left: calc(50% + (var(--x) - 50) * var(--u));
+  top: calc((100cqh - var(--w) * var(--h) * var(--u)) * var(--y));
+  width: calc(var(--w) * var(--u));
+}
+.o img { width: 100%; }
+.loaf { --x: 2.5; --y: 0.22; --w: 24; --h: 1.491; transform-origin: 50% 62%; }
+.ball { --x: 37.5; --y: -0.02; --w: 25; --h: 1; }
+.bean { --x: 77; --y: 0.05; --w: 20; --h: 0.944; }
+.barbell { --x: 31; --y: 0.5; --w: 38; --h: 0.4702; }
+.cactus { --x: 75; --y: 0.52; --w: 21; --h: 1.793; }
+.car { --x: 3; --y: 1; --w: 86; --h: 0.46; }
+
+/* The barbell is a strip of 24 frames, a third of a turn, shown one at a time. */
+.win { position: relative; overflow: clip; aspect-ratio: 570 / 268; }
+.win img { position: absolute; inset: 0 auto auto 0; }
+
+/* Each wheel is a strip of 12 frames, a fifth of a turn: one spoke. The outer
+   matrix flattens a round wheel to the angle it is seen from and the inner one
+   undoes that, so the sway between them is a true turn. */
+.car { transition: opacity 200ms ease-out; }
+.car-waits .car { opacity: 0; }
+.shell { position: relative; }
+.wheel { position: absolute; }
+.wheel b, .wheel img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.wheel b { transform-origin: var(--hub); }
+.wheel > b { transform: var(--flatten); }
+.wheel .one { overflow: clip; transform: var(--unflatten); }
+.wheel u { position: absolute; inset: 0 0 auto; height: 1200%; background-size: 100% 100%; }
+.w0 { left: 2.202%; top: 35.857%; width: 6.972%; height: 19.920%; --hub: 49.78% 49.68%; --flatten: matrix(0.8699, 0.1187, 0.1187, 1.1658, 0, 0); --unflatten: matrix(1.1658, -0.1187, -0.1187, 0.8699, 0, 0); }
+.w1 { left: 56.330%; top: 65.737%; width: 9.174%; height: 22.311%; --hub: 49.35% 50.69%; --flatten: matrix(0.9378, 0.0958, 0.0958, 1.0762, 0, 0); --unflatten: matrix(1.0762, -0.0958, -0.0958, 0.9378, 0, 0); }
+.w2 { left: 74.495%; top: 46.215%; width: 8.807%; height: 20.717%; --hub: 51.37% 49.46%; --flatten: matrix(0.9660, 0.0912, 0.0912, 1.0438, 0, 0); --unflatten: matrix(1.0438, -0.0912, -0.0912, 0.9660, 0, 0); }
+.w0 u { background-image: url(/images/opening/wheel-0.webp); }
+.w1 u { background-image: url(/images/opening/wheel-1.webp); }
+.w2 u { background-image: url(/images/opening/wheel-2.webp); }
+
+/* Wide screens, and phones held sideways: the name beside the objects. */
+@media (min-width: 900px), (min-width: 40em) and (max-height: 33em) {
+  .pin { flex-direction: row-reverse; align-items: center; justify-content: center; gap: 4vw; padding: 0 var(--gutter) 0 max(var(--gutter), (100% - var(--container)) / 2); }
+  .art { --u: min(0.56vw, var(--screen) / 100, 9px); flex: none; width: calc(var(--u) * 100); height: calc(var(--u) * 92); margin: 0; }
+  .intro { flex: 1; min-width: 0; container-type: inline-size; }
+  .intro h1 { font-size: min(25cqw, 13svh, 7.5rem); }
+  .intro .lead { font-size: 1.3125rem; }
+}
+
+/* Project screens */
+.project { background: var(--ground); color: var(--ink); }
+.kahawa { --ground: var(--kahawa-ground); --ink: var(--kahawa-ink); --screen-top: var(--kahawa-screen); }
+.dough { --ground: var(--dough-ground); --ink: var(--dough-ink); --screen-top: var(--dough-screen); }
+.benchmate { --ground: var(--benchmate-ground); --ink: var(--benchmate-ink); --screen-top: var(--benchmate-screen); }
+.lastcard { --ground: var(--lastcard-ground); --ink: var(--lastcard-ink); --screen-top: var(--lastcard-screen); }
+.project ::selection { background: var(--ink); color: var(--ground); }
+
+.stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2xl);
+  justify-items: start;
+  padding-block: var(--space-section);
+}
+/* Sized so an app's name and its line each hold one row on a phone. */
+.project h2 { font-size: clamp(2rem, 7vw + 0.7rem, 4.75rem); }
+.project .lead { max-width: none; margin-top: var(--space-md); font-size: clamp(1rem, 3.9vw + 0.2rem, 1.75rem); text-wrap: balance; }
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 52px;
+  margin-top: var(--space-xl);
+  padding-inline: var(--space-lg);
+  border-radius: 999px;
+  background: var(--ink, var(--color-ink));
+  color: var(--ground, var(--color-paper));
+  font-weight: 600;
+  text-decoration: none;
+}
+.button:focus-visible { outline-color: var(--ink, var(--color-ink)); }
+.button:active { transform: translateY(1px); }
+.soon { margin-top: var(--space-xl); font-weight: 600; }
+
+/* The strip above the screenshot is where a phone shows its clock. */
+.phone {
+  justify-self: center;
+  width: min(100%, 320px);
+  margin: 0;
+  padding: var(--space-xs);
+  border-radius: 46px;
+  background: var(--color-frame);
+  box-shadow: var(--shadow-phone);
+}
+.phone picture {
+  display: block;
+  overflow: hidden;
+  padding-top: 20px;
+  border-radius: 38px;
+  background: var(--screen-top);
+}
+.phone img { width: 100%; }
+
+/* About. Painted over the last phone's shadow. */
+.about { position: relative; background: var(--color-paper); }
+.about .wrap { padding-block: var(--space-xl) 0; }
+.about .lead { max-width: 46ch; margin-top: var(--space-lg); }
+.facts { margin-top: var(--space-xl); }
+.facts > div {
+  display: grid;
+  gap: var(--space-xs) var(--space-xl);
+  padding-block: var(--space-md);
+  border-top: 1px solid var(--color-rule);
+}
+.facts dt { font-weight: 600; }
+.facts li { display: grid; column-gap: var(--space-lg); }
+.facts li + li { margin-top: var(--space-xs); }
+.facts span { color: var(--color-muted); }
+
+/* Contact */
+.contact .wrap { padding-block: var(--space-2xl) var(--space-section); }
+.contact ul { width: fit-content; margin-top: var(--space-md); }
+/* The padding is pulled back so the logos line up with the heading. */
+.contact a {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: 48px;
+  margin-inline: calc(var(--space-sm) * -1);
+  padding-inline: var(--space-sm) var(--space-md);
+  border-radius: 12px;
+  text-decoration: none;
+}
+.contact a:active { background: var(--color-rule); }
+/* Both brands allow their mark in solid black or solid white. */
+.contact svg { flex: none; color: var(--color-logo); fill: currentColor; }
+
+@media (hover: hover) {
+  .bar li a:hover { color: var(--color-ink); }
+  .contact a:hover:not(:active) { background: color-mix(in oklab, var(--color-ink) 8%, transparent); }
+  .button:hover { background: color-mix(in oklab, var(--ink, var(--color-ink)) 88%, var(--ground, var(--color-paper))); }
+}
+
+@media (min-width: 56rem) {
+  .stage {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: center;
+    min-height: 100svh;
+    padding-block: calc(var(--bar-height) + var(--space-xl)) var(--space-2xl);
+  }
+  /* Sized from the screen's height so a whole phone always fits. */
+  .phone { width: clamp(270px, 38svh, 380px); }
+  .project h2 { font-size: clamp(3rem, 5vw + 0.4rem, 4.75rem); }
+  .project .lead { font-size: clamp(1.25rem, 1.2vw + 0.5rem, 1.75rem); }
+  .about .wrap { padding-block: var(--space-section) 0; }
+  .facts { margin-top: var(--space-2xl); }
+  .facts > div { grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); }
+  .facts li { grid-template-columns: minmax(0, 1fr) auto; }
+}
+
+/* Scroll motion
+   scroll.js adds .motion only when the visitor allows motion and the screen is
+   tall enough; without it the page above stands on its own.
+
+   Each project pins under the bar for a while. Its words fade in and out, and
+   its phone keeps moving at the page's own speed, slows to rest, and picks that
+   speed up again as the screen leaves, so it never stops or starts dead.
+
+   Only transform and opacity change, so the browser can run it all off the main
+   thread. Distances are in screens (--screen) from the point where the project
+   pins (exit-crossing 0%). None depends on the live height of the window, which
+   changes when a phone's browser bar hides. */
+.ground { display: none; }
+
+.motion {
+  /* From and to, in screens. Named after the keyframes they belong to. */
+  --go: 0 0.9;
+  --tip: 0 0.9;
+  --tip-wide: 0 0.9;
+  --climb: 0 0.9;
+  --roll: 0 0.9;
+  --drive: 0 0.9;
+  --cover: -0.95 -0.45;
+  --words: -0.6 0.36;
+  --land: 0 0.16;
+  --phone: 0 1.5;
+  --words-wide: -0.6 1.05;
+  --words-out: 0.08 0.36;
+  --tap: -0.6 0.36;
+  --tap-wide: -0.6 1.05;
+  --tap-out: 0.08 0.36;
+  --phone-wide: 0 1.1;
+}
+
+/* The opening stays pinned for a while as its objects leave, then scrolls away
+   with the first project right behind it. */
+.motion .opening { view-timeline: --opening block; view-timeline-inset: var(--bar-height) 0px; }
+.motion .opening::after { content: ""; display: block; height: calc(var(--screen) * 0.45); }
+.motion .pin { position: sticky; top: var(--stick, var(--bar-height)); }
+.motion .o,
+.motion .win img,
+.motion .wheel u {
+  animation: go 1s linear both;
+  animation-timeline: --opening;
+  animation-range: exit-crossing 0% exit-crossing calc(var(--screen) * 0.9);
+  will-change: transform;
+}
+.motion .loaf { animation-name: tip; }
+.motion .ball { --r: 110deg; animation-name: climb; }
+.motion .bean { --to: calc(var(--u) * 22), calc(var(--u) * -18); --r: 36deg; }
+.motion .barbell { --r: 0deg; animation-name: climb; }
+.motion .cactus { --to: calc(var(--u) * 20), calc(var(--u) * -9); --r: 6deg; }
+/* Always far enough to leave, also where the screen's height sets the size. */
+.motion .car { --to: max(var(--u) * 114, 50cqw + var(--u) * 50), calc(var(--u) * 25); --r: 0deg; }
+.motion .win img { animation-name: roll; animation-timing-function: steps(24); animation-iteration-count: 2.99; }
+.motion .wheel u { animation-name: drive; animation-timing-function: steps(12); animation-iteration-count: 8.99; }
+
+/* At rest the objects drift slowly. This stops once the opening is off screen. */
+.motion .loaf > img,
+.motion .ball > img,
+.motion .bean > img,
+.motion .cactus > img { animation: bob 7s ease-in-out infinite alternate; }
+.motion .ball > img { animation-duration: 6s; animation-delay: -1.3s; }
+.motion .bean > img { animation-duration: 8s; animation-delay: -2.6s; }
+.motion .cactus > img { animation-duration: 9s; animation-delay: -5.2s; }
+.motion .win { animation: lift 7.5s ease-in-out infinite alternate; }
+.motion .shell { animation: hum 2.4s ease-in-out infinite alternate; }
+.motion .sway { animation: sway 7s ease-in-out infinite alternate; }
+.motion:not(.at-opening) :is(.o > img, .win, .shell, .sway) { animation-play-state: paused; }
+
+@media (min-width: 900px) {
+  .motion .loaf { animation-name: tip-wide; }
+}
+
+.motion .projects { position: relative; }
+.motion .project {
+  position: relative;
+  height: calc(var(--screen) * 2.5);
+  background: none;
+  view-timeline: --project block;
+  view-timeline-inset: var(--bar-height) 0px;
+}
+
+/* Each ground starts a screen early, behind the project before it, and lasts
+   until the next one has covered it. */
+.motion .ground { display: block; position: absolute; z-index: -1; inset: calc(var(--screen) * -1) 0 -100lvh; }
+.motion .project:first-of-type .ground { top: 0; }
+.motion .project:last-of-type .ground { bottom: 0; }
+.motion .projects { isolation: isolate; }
+.ground > div { position: sticky; top: var(--bar-height); height: 100lvh; background: var(--ground); }
+.motion .project:not(:first-of-type) .ground > div {
+  animation: cover 1s ease-in-out both;
+  animation-timeline: --project;
+  animation-range: exit-crossing calc(var(--screen) * -0.95) exit-crossing calc(var(--screen) * -0.45);
+  will-change: opacity;
+}
+
+.motion .stage {
+  position: sticky;
+  top: var(--bar-height);
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  align-items: start;
+  height: var(--screen);
+  min-height: 0;
+  padding-block: var(--space-md);
+}
+.motion .copy,
+.motion .phone { grid-area: 1 / 1; }
+.motion .copy {
+  padding-top: var(--space-md);
+  animation: words 1s linear both, land 1s cubic-bezier(0.3333, 0.6667, 0.6667, 1) both;
+  animation-timeline: --project;
+  animation-range:
+    exit-crossing calc(var(--screen) * -0.6) exit-crossing calc(var(--screen) * 0.36),
+    exit-crossing 0% exit-crossing calc(var(--screen) * 0.16);
+  will-change: transform, opacity;
+}
+/* A button can't be tapped while its words are faded out. */
+.motion .button {
+  animation: tap 1s linear both;
+  animation-timeline: --project;
+  animation-range: exit-crossing calc(var(--screen) * -0.6) exit-crossing calc(var(--screen) * 0.36);
+}
+/* The first project follows the opening with its words already there. */
+.motion .project:first-of-type .copy {
+  animation-name: words-out, land;
+  animation-range:
+    exit-crossing calc(var(--screen) * 0.08) exit-crossing calc(var(--screen) * 0.36),
+    exit-crossing 0% exit-crossing calc(var(--screen) * 0.16);
+}
+.motion .project:first-of-type .button {
+  animation-name: tap-out;
+  animation-range: exit-crossing calc(var(--screen) * 0.08) exit-crossing calc(var(--screen) * 0.36);
+}
+.motion .phone {
+  --drop: max(var(--screen) * 0.62, var(--clear, 0px));
+  align-self: center;
+  width: min(100%, 340px, calc((var(--screen) - 2 * var(--space-md)) * 0.455));
+  animation: phone 1s linear both;
+  animation-timeline: --project;
+  animation-range: exit-crossing 0% exit-crossing calc(var(--screen) * 1.5);
+  will-change: transform;
+}
+
+@media (min-width: 56rem) {
+  .motion .project { height: calc(var(--screen) * 2.1); }
+  .motion .stage { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; }
+  .motion .copy {
+    padding-top: 0;
+    animation-name: words-wide, land;
+    animation-range:
+      exit-crossing calc(var(--screen) * -0.6) exit-crossing calc(var(--screen) * 1.05),
+      exit-crossing 0% exit-crossing calc(var(--screen) * 0.16);
+  }
+  .motion { --words-out: 0.8 1.05; --tap-out: 0.8 1.05; }
+  .motion .project:first-of-type .copy {
+    animation-range:
+      exit-crossing calc(var(--screen) * 0.8) exit-crossing calc(var(--screen) * 1.05),
+      exit-crossing 0% exit-crossing calc(var(--screen) * 0.16);
+  }
+  .motion .button {
+    animation-name: tap-wide;
+    animation-range: exit-crossing calc(var(--screen) * -0.6) exit-crossing calc(var(--screen) * 1.05);
+  }
+  .motion .project:first-of-type .button {
+    animation-range: exit-crossing calc(var(--screen) * 0.8) exit-crossing calc(var(--screen) * 1.05);
+  }
+  .motion .phone {
+    grid-column: 2;
+    width: min(100%, 380px, calc((var(--screen) - 2 * var(--space-xl)) * 0.455));
+    animation-name: phone-wide;
+    animation-range: exit-crossing 0% exit-crossing calc(var(--screen) * 1.1);
+  }
+}
+
+/* Without scroll-driven animations, scroll.js sets each one's position. */
+.scripted .o,
+.scripted .win img,
+.scripted .wheel u,
+.scripted .copy,
+.scripted .button,
+.scripted .phone,
+.scripted .ground > div {
+  animation-timeline: auto !important;
+  animation-range: normal !important;
+  animation-play-state: paused !important;
+}
+
+@keyframes bob { from { transform: translateY(-1.6%) rotate(-2deg); } to { transform: translateY(2.4%) rotate(2deg); } }
+@keyframes lift { from { transform: translateY(-3%); } to { transform: translateY(4%); } }
+@keyframes hum { from { transform: translate(-0.6%, 0); } to { transform: translate(0.6%, 0.6%); } }
+@keyframes sway { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
+@keyframes go { to { transform: translate(var(--to)) rotate(var(--r)); } }
+/* The barbell and the ball roll up and off the top at one speed, so they never meet. */
+@keyframes climb { to { transform: translateY(calc(-50cqh - var(--u) * 16 - 24px)) rotate(var(--r)); } }
+@keyframes roll { to { transform: translateY(-100%); } }
+@keyframes drive { to { transform: translateY(-100%); } }
+/* The loaf leans to the left and gathers speed outwards: one curve, no stop. On
+   wide screens it leaves through the top. */
+@keyframes tip {
+  0% { transform: translate(calc(var(--u) * -0.00), calc(var(--u) * 0.00)) rotate(-0.0deg); }
+  7% { transform: translate(calc(var(--u) * -0.09), calc(var(--u) * 0.09)) rotate(-3.4deg); }
+  14% { transform: translate(calc(var(--u) * -0.42), calc(var(--u) * 0.32)) rotate(-8.7deg); }
+  21% { transform: translate(calc(var(--u) * -1.07), calc(var(--u) * 0.67)) rotate(-15.2deg); }
+  29% { transform: translate(calc(var(--u) * -2.07), calc(var(--u) * 1.09)) rotate(-22.7deg); }
+  36% { transform: translate(calc(var(--u) * -3.47), calc(var(--u) * 1.55)) rotate(-30.4deg); }
+  43% { transform: translate(calc(var(--u) * -5.27), calc(var(--u) * 2.00)) rotate(-38.1deg); }
+  50% { transform: translate(calc(var(--u) * -7.51), calc(var(--u) * 2.41)) rotate(-45.2deg); }
+  57% { transform: translate(calc(var(--u) * -10.21), calc(var(--u) * 2.73)) rotate(-51.1deg); }
+  64% { transform: translate(calc(var(--u) * -13.39), calc(var(--u) * 2.94)) rotate(-55.5deg); }
+  71% { transform: translate(calc(var(--u) * -17.07), calc(var(--u) * 3.00)) rotate(-57.9deg); }
+  79% { transform: translate(calc(var(--u) * -21.25), calc(var(--u) * 3.00)) rotate(-58.8deg); }
+  86% { transform: translate(calc(var(--u) * -25.96), calc(var(--u) * 3.00)) rotate(-59.5deg); }
+  93% { transform: translate(calc(var(--u) * -31.20), calc(var(--u) * 3.00)) rotate(-59.9deg); }
+  100% { transform: translate(calc(var(--u) * -37.00), calc(var(--u) * 3.00)) rotate(-60.0deg); }
+}
+@keyframes tip-wide {
+  0% { transform: translate(calc(var(--u) * 0.00), -0.0cqh) rotate(-0.0deg); }
+  7% { transform: translate(calc(var(--u) * 0.03), -0.5cqh) rotate(-3.4deg); }
+  14% { transform: translate(calc(var(--u) * 0.11), -2.0cqh) rotate(-8.7deg); }
+  21% { transform: translate(calc(var(--u) * 0.24), -4.3cqh) rotate(-15.2deg); }
+  29% { transform: translate(calc(var(--u) * 0.40), -7.4cqh) rotate(-22.7deg); }
+  36% { transform: translate(calc(var(--u) * 0.58), -11.3cqh) rotate(-30.4deg); }
+  43% { transform: translate(calc(var(--u) * 0.79), -16.0cqh) rotate(-38.1deg); }
+  50% { transform: translate(calc(var(--u) * 1.00), -21.4cqh) rotate(-45.2deg); }
+  57% { transform: translate(calc(var(--u) * 1.21), -27.6cqh) rotate(-51.1deg); }
+  64% { transform: translate(calc(var(--u) * 1.42), -34.6cqh) rotate(-55.5deg); }
+  71% { transform: translate(calc(var(--u) * 1.60), -42.2cqh) rotate(-57.9deg); }
+  79% { transform: translate(calc(var(--u) * 1.76), -50.6cqh) rotate(-58.8deg); }
+  86% { transform: translate(calc(var(--u) * 1.89), -59.7cqh) rotate(-59.5deg); }
+  93% { transform: translate(calc(var(--u) * 1.97), -69.5cqh) rotate(-59.9deg); }
+  100% { transform: translate(calc(var(--u) * 2.00), -80.0cqh) rotate(-60.0deg); }
+}
+@keyframes cover { from { opacity: 0; } to { opacity: 1; } }
+@keyframes land { from { transform: translateY(calc(var(--screen) * 0.08)); } to { transform: none; } }
+@keyframes words-out { from { opacity: 1; animation-timing-function: ease-in-out; } to { opacity: 0; } }
+@keyframes tap { 0%, 6% { pointer-events: none; } 6.01%, 95% { pointer-events: auto; } 95.01%, 100% { pointer-events: none; } }
+@keyframes tap-wide { 0%, 3% { pointer-events: none; } 3.01%, 97% { pointer-events: auto; } 97.01%, 100% { pointer-events: none; } }
+@keyframes tap-out { 0%, 82% { pointer-events: auto; } 82.01%, 100% { pointer-events: none; } }
+@keyframes words {
+  0% { opacity: 0; animation-timing-function: ease-in-out; }
+  33%, 72% { opacity: 1; animation-timing-function: ease-in-out; }
+  100% { opacity: 0; }
+}
+@keyframes words-wide {
+  0% { opacity: 0; animation-timing-function: ease-in-out; }
+  19%, 84% { opacity: 1; animation-timing-function: ease-in-out; }
+  100% { opacity: 0; }
+}
+/* Slows to rest over the first stretch, rests, then leaves at the page's speed. */
+@keyframes phone {
+  0% { transform: translateY(var(--drop)); animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1); }
+  80%, 86.667% { transform: none; animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0.3333); }
+  100% { transform: translateY(calc(var(--screen) * -0.1)); }
+}
+@keyframes phone-wide {
+  0% { transform: translateY(calc(var(--screen) * 0.32)); animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1); }
+  60%, 80% { transform: none; animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0.3333); }
+  100% { transform: translateY(calc(var(--screen) * -0.11)); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+/* 404 */
+.missing {
+  display: grid;
+  align-items: center;
+  min-height: var(--screen);
+  padding-block: var(--space-xl) var(--space-2xl);
+}
+.missing .lead { max-width: 48ch; margin-top: var(--space-lg); }
+.missing .button { margin-top: var(--space-xl); }
