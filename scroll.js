@@ -12,11 +12,13 @@
     root.classList.toggle('scripted', wanted.matches && !native)
   }
   toggle()
+  root.classList.add('at-opening')
 
   addEventListener('DOMContentLoaded', () => {
     const opening = document.querySelector('.opening')
+    const pin = document.querySelector('.pin')
     const scenes = [...document.querySelectorAll('.project')]
-    if (!opening || !scenes.length) return
+    if (!pin || !scenes.length) return
 
     for (const scene of scenes) {
       const ground = document.createElement('div')
@@ -39,8 +41,8 @@
         scene.style.setProperty('--clear', `${copy.offsetTop + copy.offsetHeight + 32 - phone.offsetTop}px`)
         return scene.getBoundingClientRect().top + scrollY - bar
       })
-      // Tall content must still scroll into view before the projects cover it.
-      opening.style.setProperty('--stick', `${Math.min(bar, bar + screen - opening.offsetHeight)}px`)
+      // A tall opening must still scroll into view before it pins.
+      pin.style.setProperty('--stick', `${Math.min(bar, bar + screen - pin.offsetHeight)}px`)
       if (native) return
       played = document.getAnimations().flatMap((animation) => {
         const el = animation.effect.target
@@ -48,7 +50,8 @@
         const range = root.classList.contains('scripted') && getComputedStyle(el).getPropertyValue(`--${animation.animationName}`)
         if (!range) return []
         const [from, to] = range.trim().split(/\s+/).map(Number)
-        return [{ animation, from: (starts[scene] ?? 0) + from * screen, length: (to - from) * screen }]
+        const { endTime } = animation.effect.getComputedTiming()
+        return [{ animation, endTime, from: (starts[scene] ?? 0) + from * screen, length: (to - from) * screen }]
       })
       play()
     }
@@ -58,9 +61,9 @@
     let queued = false
     const play = () => {
       queued = false
-      for (const { animation, from, length } of played) {
-        const p = Math.min(1, Math.max(0, (scrollY - from) / length))
-        if (animation.currentTime !== p * 1000) animation.currentTime = p * 1000
+      for (const { animation, endTime, from, length } of played) {
+        const time = Math.min(1, Math.max(0, (scrollY - from) / length)) * endTime
+        if (animation.currentTime !== time) animation.currentTime = time
       }
     }
     if (!native) {
@@ -70,6 +73,12 @@
         requestAnimationFrame(play)
       }, { passive: true })
     }
+
+    // The bar matches the opening's cream while the opening is under it.
+    const height = getComputedStyle(root).getPropertyValue('--bar-height').trim()
+    new IntersectionObserver(([entry]) => {
+      root.classList.toggle('at-opening', entry.isIntersecting)
+    }, { rootMargin: `-${height} 0px 0px` }).observe(opening)
 
     // A link reached by keyboard brings its own screen back into view.
     document.querySelector('main').addEventListener('focusin', (event) => {

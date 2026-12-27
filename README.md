@@ -7,6 +7,7 @@ Run it with `python3 -m http.server` and open http://localhost:8000.
 - `index.html`, `404.html`, `styles.css`: the site.
 - `scroll.js`: turns on the scroll motion, which is written in `styles.css` and run by the browser. Without it, or with reduced motion, the page is static.
 - `images/`: app icons, and screenshots of each app with made-up sample data (390 x 844 at 2x, light and dark).
+- `images/opening/`: the objects in the opening. `bar-roll` and the `wheel` files are strips of frames that step as the page scrolls.
 - `share.png`: the link preview image.
 
 When https://pr.hparpia.com works, link Benchmate in the two places marked in `index.html`.

@@ -1,10 +1,10 @@
 /* Hallmark · shape: Four Shopfronts · genre: modern-minimal · theme: custom · job: try · idea: "each app gets one full screen in its own colour" · vibe: "large type, calm, one idea a screen"
- * paper: oklch(98.5% 0.003 60) · accent: none on neutral screens, the app's own colour on its screen · display: system-ui · body: system-ui · hero: name at full size over a row of app icons · nav: name left, three links right · footer: contact links at section size · imagery: the product, captured · signature: one phone at a time rises on a ground that turns into the next app's colour
+ * paper: oklch(98.5% 0.003 60), cream opening · accent: none on neutral screens, the app's own colour on its screen · display: system-ui · body: system-ui · hero: six drifting objects over the name, one line and the app icons · nav: name left, three links right · footer: contact links at section size · imagery: the product, captured · signature: one phone at a time rises on a ground that turns into the next app's colour
  * axes: light/system-sans/warm · posture: full palette · contrast: pass · fold: pass · modes: light+dark · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H5 E4 S4 R5 V4 · weakest: S, a name and a line could be anyone; the sentence is the owner's own */
 /* Hallmark · waive 47b · one phone frame per project screen, a real screenshot in each · the brief asks for a phone on every project screen */
 /* Hallmark · waive 77 · the opening holds the name, one sentence and four app icons · the brief fixes the opening to a name and its icon row */
-/* Hallmark · waive 79 · the opening is centred in the screen, so the space above and below it is even · it stays pinned while the projects slide over it */
+/* Hallmark · waive 24b · 14px and 18px gaps under the name · taken as they are from the opening the owner approved */
 /* Hallmark · waive 59 · Contact follows About after one normal gap · the owner asked for the extra space to go */
 
 :root {
@@ -31,7 +31,12 @@
   --gutter: clamp(20px, 5vw, 64px);
   --container: 1200px;
   --bar-height: 56px;
+  --screen: calc(100svh - var(--bar-height));
   --z-bar: 300;
+
+  --opening-ground: #fbf5ec;
+  --opening-ink: #1f1812;
+  --opening-muted: #665b51;
 
   --color-paper: oklch(98.5% 0.003 60);
   --color-ink: oklch(22% 0.008 60);
@@ -158,32 +163,89 @@ p { text-wrap: pretty; }
 .bar .name { font-weight: 600; }
 .bar li a { color: var(--color-muted); }
 
-/* Opening */
-.opening {
-  display: grid;
-  align-items: center;
-  min-height: calc(100svh - var(--bar-height));
-  padding-block: var(--space-xl) var(--space-2xl);
-}
 .lead { max-width: 34ch; font-size: var(--text-lead); line-height: 1.4; }
-.opening .lead { max-width: 48ch; margin-top: var(--space-lg); }
 
-.apps {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-md) var(--space-sm);
-  max-width: 880px;
-  margin-top: var(--space-xl);
+/* Opening
+   Six objects around the name, always on cream: their black parts would vanish
+   on a dark ground. Object positions and sizes are in --u, one hundredth of the
+   artwork's width; --x runs 0 to 100 across, --y 0 (top) to 1 (bottom). */
+.opening {
+  color-scheme: light;
+  --color-ink: var(--opening-ink);
+  background: var(--opening-ground);
+  color: var(--opening-ink);
 }
-.app {
-  display: block;
-  font-size: var(--text-xs);
-  font-weight: 600;
-  line-height: 1.3;
-  text-decoration: none;
+.at-opening .bar {
+  --color-paper: var(--opening-ground);
+  --color-ink: var(--opening-ink);
+  --color-muted: var(--opening-muted);
+  color: var(--opening-ink);
 }
-.app img { width: 100%; max-width: min(184px, 26svh); margin-bottom: var(--space-sm); }
-.app small { display: block; font-size: inherit; font-weight: 400; color: var(--color-muted); }
+.bar { transition: background-color 200ms ease-out; }
+
+.pin {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: calc(min(1vw, var(--screen) * 0.006) * 7);
+  min-height: var(--screen);
+  padding: var(--space-sm) var(--gutter) max(22px, 3svh);
+  overflow: clip;
+}
+.art { position: relative; flex: 1 0 200px; margin-inline: calc(var(--gutter) * -1); container-type: size; pointer-events: none; }
+.intro h1 { font-size: clamp(3.4rem, min(19vw, 13svh), 7.5rem); line-height: 0.92; letter-spacing: -0.045em; }
+.intro h1 span { display: block; }
+.intro .lead { max-width: 24em; margin-top: 14px; font-size: 1.125rem; }
+
+.apps { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 18px; }
+.app { position: relative; display: block; border-radius: 14px; }
+.app img { width: 56px; height: 56px; }
+.label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.o {
+  --u: min(1cqw, 1.12cqh);
+  position: absolute;
+  left: calc(50% + (var(--x) - 50) * var(--u));
+  top: calc((100cqh - var(--w) * var(--h) * var(--u)) * var(--y));
+  width: calc(var(--w) * var(--u));
+}
+.o img { width: 100%; }
+.loaf { --x: 2.5; --y: 0.22; --w: 24; --h: 1.491; transform-origin: 50% 62%; }
+.ball { --x: 37.5; --y: -0.02; --w: 25; --h: 1; }
+.bean { --x: 77; --y: 0.05; --w: 20; --h: 0.944; }
+.barbell { --x: 31; --y: 0.5; --w: 38; --h: 0.4702; }
+.cactus { --x: 75; --y: 0.52; --w: 21; --h: 1.793; }
+.car { --x: 3; --y: 1; --w: 86; --h: 0.46; }
+
+/* The barbell is a strip of 24 frames, a third of a turn, shown one at a time. */
+.win { position: relative; overflow: clip; aspect-ratio: 570 / 268; }
+.win img { position: absolute; inset: 0 auto auto 0; }
+
+/* Each wheel is a strip of 12 frames, a fifth of a turn: one spoke. The outer
+   matrix flattens a round wheel to the angle it is seen from and the inner one
+   undoes that, so the sway between them is a true turn. */
+.shell { position: relative; }
+.wheel { position: absolute; }
+.wheel b, .wheel img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.wheel b { transform-origin: var(--hub); }
+.wheel > b { transform: var(--flatten); }
+.wheel .one { overflow: clip; transform: var(--unflatten); }
+.wheel u { position: absolute; inset: 0 0 auto; height: 1200%; background-size: 100% 100%; }
+.w0 { left: 2.202%; top: 35.857%; width: 6.972%; height: 19.920%; --hub: 49.78% 49.68%; --flatten: matrix(0.8699, 0.1187, 0.1187, 1.1658, 0, 0); --unflatten: matrix(1.1658, -0.1187, -0.1187, 0.8699, 0, 0); }
+.w1 { left: 56.330%; top: 65.737%; width: 9.174%; height: 22.311%; --hub: 49.35% 50.69%; --flatten: matrix(0.9378, 0.0958, 0.0958, 1.0762, 0, 0); --unflatten: matrix(1.0762, -0.0958, -0.0958, 0.9378, 0, 0); }
+.w2 { left: 74.495%; top: 46.215%; width: 8.807%; height: 20.717%; --hub: 51.37% 49.46%; --flatten: matrix(0.9660, 0.0912, 0.0912, 1.0438, 0, 0); --unflatten: matrix(1.0438, -0.0912, -0.0912, 0.9660, 0, 0); }
+.w0 u { background-image: url(/images/opening/wheel-0.webp); }
+.w1 u { background-image: url(/images/opening/wheel-1.webp); }
+.w2 u { background-image: url(/images/opening/wheel-2.webp); }
+
+/* Wide screens, and phones held sideways: the name beside the objects. */
+@media (min-width: 900px), (min-width: 40em) and (max-height: 33em) {
+  .pin { flex-direction: row-reverse; align-items: center; justify-content: center; gap: 4vw; padding: 0 var(--gutter) 0 max(var(--gutter), (100% - var(--container)) / 2); }
+  .art { --u: min(0.56vw, var(--screen) / 100, 9px); flex: none; width: calc(var(--u) * 100); height: calc(var(--u) * 92); margin: 0; }
+  .intro { flex: 1; min-width: 0; container-type: inline-size; }
+  .intro h1 { font-size: min(25cqw, 13svh, 7.5rem); }
+  .intro .lead { font-size: 1.3125rem; }
+}
 
 /* Project screens */
 .project { background: var(--ground); color: var(--ink); }
@@ -269,7 +331,7 @@ p { text-wrap: pretty; }
 
 @media (hover: hover) {
   .bar li a:hover { color: var(--color-ink); }
-  a.app:hover, .contact a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+  .contact a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
   .button:hover { background: color-mix(in oklab, var(--ink, var(--color-ink)) 88%, var(--ground, var(--color-paper))); }
 }
 
@@ -290,15 +352,6 @@ p { text-wrap: pretty; }
   .facts li { grid-template-columns: minmax(0, 1fr) auto; }
 }
 
-/* Wider than the smallest phones, the four icons sit in one row. */
-@media (min-width: 22.5rem) {
-  .apps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-}
-@media (min-width: 40rem) {
-  .apps { column-gap: var(--space-lg); }
-  .app { font-size: var(--text-sm); }
-}
-
 /* Scroll motion
    scroll.js adds .motion only when the visitor allows motion and the screen is
    tall enough; without it the page above stands on its own.
@@ -314,10 +367,13 @@ p { text-wrap: pretty; }
 .ground { display: none; }
 
 .motion {
-  --screen: calc(100svh - var(--bar-height));
-
   /* From and to, in screens. Named after the keyframes they belong to. */
-  --recede: 0 1;
+  --go: 0 0.9;
+  --tip: 0 0.9;
+  --tip-wide: 0 0.9;
+  --climb: 0 0.9;
+  --roll: 0 0.9;
+  --drive: 0 0.9;
   --cover: -0.95 -0.45;
   --words: -0.6 0.36;
   --land: 0 0.16;
@@ -327,13 +383,44 @@ p { text-wrap: pretty; }
   --phone-wide: 0 1.1;
 }
 
-.motion .opening { position: sticky; top: var(--stick, var(--bar-height)); }
-.motion .opening > .wrap {
-  transform-origin: 50% 40%;
-  animation: recede 1s linear both;
-  animation-timeline: scroll(root);
-  animation-range: 0 var(--screen);
-  will-change: transform, opacity;
+/* The opening stays pinned for a while as its objects leave, then scrolls away
+   with the first project right behind it. */
+.motion .opening { view-timeline: --opening block; view-timeline-inset: var(--bar-height) 0px; }
+.motion .opening::after { content: ""; display: block; height: calc(var(--screen) * 0.45); }
+.motion .pin { position: sticky; top: var(--stick, var(--bar-height)); }
+.motion .o,
+.motion .win img,
+.motion .wheel u {
+  animation: go 1s linear both;
+  animation-timeline: --opening;
+  animation-range: exit-crossing 0% exit-crossing calc(var(--screen) * 0.9);
+  will-change: transform;
+}
+.motion .loaf { animation-name: tip; }
+.motion .ball { --r: 110deg; animation-name: climb; }
+.motion .bean { --to: calc(var(--u) * 22), calc(var(--u) * -18); --r: 36deg; }
+.motion .barbell { --r: 0deg; animation-name: climb; }
+.motion .cactus { --to: calc(var(--u) * 20), calc(var(--u) * -9); --r: 6deg; }
+/* Always far enough to leave, also where the screen's height sets the size. */
+.motion .car { --to: max(var(--u) * 114, 50cqw + var(--u) * 50), calc(var(--u) * 25); --r: 0deg; }
+.motion .win img { animation-name: roll; animation-timing-function: steps(24); animation-iteration-count: 2.99; }
+.motion .wheel u { animation-name: drive; animation-timing-function: steps(12); animation-iteration-count: 8.99; }
+
+/* At rest the objects drift slowly. This stops once the opening is off screen. */
+.motion .loaf > img,
+.motion .ball > img,
+.motion .bean > img,
+.motion .cactus > img { animation: bob 7s ease-in-out infinite alternate; }
+.motion .ball > img { animation-duration: 6s; animation-delay: -1.3s; }
+.motion .bean > img { animation-duration: 8s; animation-delay: -2.6s; }
+.motion .cactus > img { animation-duration: 9s; animation-delay: -5.2s; }
+.motion .win { animation: lift 7.5s ease-in-out infinite alternate; }
+.motion .shell { animation: hum 2.4s ease-in-out infinite alternate; }
+.motion .sway { animation: sway 7s ease-in-out infinite alternate; }
+.motion:not(.at-opening) :is(.o > img, .win, .shell, .sway) { animation-play-state: paused; }
+
+@media (min-width: 900px) {
+  .motion .loaf { animation-name: tip-wide; }
 }
 
 .motion .projects { position: relative; }
@@ -379,7 +466,7 @@ p { text-wrap: pretty; }
     exit-crossing 0% exit-crossing calc(var(--screen) * 0.16);
   will-change: transform, opacity;
 }
-/* The first project slides over the opening with its words already there. */
+/* The first project follows the opening with its words already there. */
 .motion .project:first-of-type .copy {
   animation-name: words-out, land;
   animation-range:
@@ -421,7 +508,9 @@ p { text-wrap: pretty; }
 }
 
 /* Without scroll-driven animations, scroll.js sets each one's position. */
-.scripted .opening > .wrap,
+.scripted .o,
+.scripted .win img,
+.scripted .wheel u,
 .scripted .copy,
 .scripted .phone,
 .scripted .ground > div {
@@ -430,10 +519,50 @@ p { text-wrap: pretty; }
   animation-play-state: paused !important;
 }
 
-@keyframes recede {
-  0% { opacity: 1; transform: none; animation-timing-function: ease-in-out; }
-  75% { opacity: 0; }
-  100% { opacity: 0; transform: scale(0.88); }
+@keyframes bob { from { transform: translateY(-1.6%) rotate(-2deg); } to { transform: translateY(2.4%) rotate(2deg); } }
+@keyframes lift { from { transform: translateY(-3%); } to { transform: translateY(4%); } }
+@keyframes hum { from { transform: translate(-0.6%, 0); } to { transform: translate(0.6%, 0.6%); } }
+@keyframes sway { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
+@keyframes go { to { transform: translate(var(--to)) rotate(var(--r)); } }
+/* The barbell and the ball roll up and off the top at one speed, so they never meet. */
+@keyframes climb { to { transform: translateY(calc(-50cqh - var(--u) * 16 - 24px)) rotate(var(--r)); } }
+@keyframes roll { to { transform: translateY(-100%); } }
+@keyframes drive { to { transform: translateY(-100%); } }
+/* The loaf leans to the left and gathers speed outwards: one curve, no stop. On
+   wide screens it leaves through the top. */
+@keyframes tip {
+  0% { transform: translate(calc(var(--u) * -0.00), calc(var(--u) * 0.00)) rotate(-0.0deg); }
+  7% { transform: translate(calc(var(--u) * -0.09), calc(var(--u) * 0.09)) rotate(-3.4deg); }
+  14% { transform: translate(calc(var(--u) * -0.42), calc(var(--u) * 0.32)) rotate(-8.7deg); }
+  21% { transform: translate(calc(var(--u) * -1.07), calc(var(--u) * 0.67)) rotate(-15.2deg); }
+  29% { transform: translate(calc(var(--u) * -2.07), calc(var(--u) * 1.09)) rotate(-22.7deg); }
+  36% { transform: translate(calc(var(--u) * -3.47), calc(var(--u) * 1.55)) rotate(-30.4deg); }
+  43% { transform: translate(calc(var(--u) * -5.27), calc(var(--u) * 2.00)) rotate(-38.1deg); }
+  50% { transform: translate(calc(var(--u) * -7.51), calc(var(--u) * 2.41)) rotate(-45.2deg); }
+  57% { transform: translate(calc(var(--u) * -10.21), calc(var(--u) * 2.73)) rotate(-51.1deg); }
+  64% { transform: translate(calc(var(--u) * -13.39), calc(var(--u) * 2.94)) rotate(-55.5deg); }
+  71% { transform: translate(calc(var(--u) * -17.07), calc(var(--u) * 3.00)) rotate(-57.9deg); }
+  79% { transform: translate(calc(var(--u) * -21.25), calc(var(--u) * 3.00)) rotate(-58.8deg); }
+  86% { transform: translate(calc(var(--u) * -25.96), calc(var(--u) * 3.00)) rotate(-59.5deg); }
+  93% { transform: translate(calc(var(--u) * -31.20), calc(var(--u) * 3.00)) rotate(-59.9deg); }
+  100% { transform: translate(calc(var(--u) * -37.00), calc(var(--u) * 3.00)) rotate(-60.0deg); }
+}
+@keyframes tip-wide {
+  0% { transform: translate(calc(var(--u) * 0.00), -0.0cqh) rotate(-0.0deg); }
+  7% { transform: translate(calc(var(--u) * 0.03), -0.5cqh) rotate(-3.4deg); }
+  14% { transform: translate(calc(var(--u) * 0.11), -2.0cqh) rotate(-8.7deg); }
+  21% { transform: translate(calc(var(--u) * 0.24), -4.3cqh) rotate(-15.2deg); }
+  29% { transform: translate(calc(var(--u) * 0.40), -7.4cqh) rotate(-22.7deg); }
+  36% { transform: translate(calc(var(--u) * 0.58), -11.3cqh) rotate(-30.4deg); }
+  43% { transform: translate(calc(var(--u) * 0.79), -16.0cqh) rotate(-38.1deg); }
+  50% { transform: translate(calc(var(--u) * 1.00), -21.4cqh) rotate(-45.2deg); }
+  57% { transform: translate(calc(var(--u) * 1.21), -27.6cqh) rotate(-51.1deg); }
+  64% { transform: translate(calc(var(--u) * 1.42), -34.6cqh) rotate(-55.5deg); }
+  71% { transform: translate(calc(var(--u) * 1.60), -42.2cqh) rotate(-57.9deg); }
+  79% { transform: translate(calc(var(--u) * 1.76), -50.6cqh) rotate(-58.8deg); }
+  86% { transform: translate(calc(var(--u) * 1.89), -59.7cqh) rotate(-59.5deg); }
+  93% { transform: translate(calc(var(--u) * 1.97), -69.5cqh) rotate(-59.9deg); }
+  100% { transform: translate(calc(var(--u) * 2.00), -80.0cqh) rotate(-60.0deg); }
 }
 @keyframes cover { from { opacity: 0; } to { opacity: 1; } }
 @keyframes land { from { transform: translateY(calc(var(--screen) * 0.08)); } to { transform: none; } }
@@ -465,4 +594,11 @@ p { text-wrap: pretty; }
 }
 
 /* 404 */
+.missing {
+  display: grid;
+  align-items: center;
+  min-height: var(--screen);
+  padding-block: var(--space-xl) var(--space-2xl);
+}
+.missing .lead { max-width: 48ch; margin-top: var(--space-lg); }
 .missing .button { margin-top: var(--space-xl); }
