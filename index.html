@@ -1,3 +1,142 @@
----
-layout: home
----
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Hussein Parpia</title>
+  <meta name="description" content="Hussein Parpia is a Senior Software Developer in the Toronto area. He builds web apps for brewing coffee, baking bread and lifting weights.">
+  <link rel="canonical" href="https://hparpia.com/">
+  <meta name="theme-color" content="#fbf9f8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f0d0b" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://hparpia.com/">
+  <meta property="og:title" content="Hussein Parpia">
+  <meta property="og:description" content="Web apps for brewing coffee, baking bread and lifting weights.">
+  <meta property="og:image" content="https://hparpia.com/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Hussein Parpia, with the icons of Kahawa, Dough Calculator and Benchmate">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="bar">
+    <div class="wrap">
+      <a class="name" href="/">Hussein Parpia</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="opening wrap">
+      <h1>Hussein Parpia</h1>
+      <p class="lead">I build web apps for brewing coffee, baking bread and lifting weights.</p>
+      <ul class="apps">
+        <li><a class="app" href="https://kahawa.hparpia.com"><img src="/images/icon-kahawa.svg" width="208" height="208" alt="">Kahawa</a></li>
+        <li><a class="app" href="https://www.blockchainbaker.ca"><img src="/images/icon-dough.svg" width="208" height="208" alt="">Dough Calculator</a></li>
+        <!-- Benchmate: make this a link to https://pr.hparpia.com once that site works. -->
+        <li><span class="app"><img src="/images/icon-benchmate.svg" width="208" height="208" alt="">Benchmate <small>Coming soon</small></span></li>
+      </ul>
+    </div>
+
+    <div id="projects">
+      <section class="project kahawa" aria-labelledby="kahawa">
+        <div class="wrap">
+          <div>
+            <h2 id="kahawa">Kahawa plans your next cup.</h2>
+            <p class="lead">Log how a pour-over tasted, and it suggests the grind to try next.</p>
+            <a class="button" href="https://kahawa.hparpia.com">Open Kahawa</a>
+          </div>
+          <div class="phone">
+            <picture>
+              <source srcset="/images/kahawa-dark.webp" media="(prefers-color-scheme: dark)">
+              <img src="/images/kahawa-light.webp" width="780" height="1688" loading="lazy" decoding="async" alt="Kahawa’s Today screen: the next cup of Ethiopia Guji, a taste scale from sour to bitter, and a note to grind one click finer.">
+            </picture>
+          </div>
+        </div>
+      </section>
+
+      <section class="project dough" aria-labelledby="dough">
+        <div class="wrap">
+          <div>
+            <h2 id="dough">Dough Calculator does the math.</h2>
+            <p class="lead">Enter a flour or dough weight, and it gives you every ingredient in grams.</p>
+            <a class="button" href="https://www.blockchainbaker.ca">Open Dough Calculator</a>
+          </div>
+          <div class="phone">
+            <picture>
+              <source srcset="/images/dough-dark.webp" media="(prefers-color-scheme: dark)">
+              <img src="/images/dough-light.webp" width="780" height="1688" loading="lazy" decoding="async" alt="Dough Calculator set to 500 grams of flour at 78% hydration, listing flour, water, salt and yeast for 902.5 grams of dough.">
+            </picture>
+          </div>
+        </div>
+      </section>
+
+      <section class="project benchmate" aria-labelledby="benchmate">
+        <div class="wrap">
+          <div>
+            <h2 id="benchmate">Benchmate remembers your best lifts.</h2>
+            <p class="lead">Log a lift between sets, even with no signal, and see your best for each exercise.</p>
+            <!-- Replace with <a class="button" href="https://pr.hparpia.com">Open Benchmate</a> once that site works. -->
+            <p class="soon">Coming soon</p>
+          </div>
+          <div class="phone">
+            <picture>
+              <source srcset="/images/benchmate-dark.webp" media="(prefers-color-scheme: dark)">
+              <img src="/images/benchmate-light.webp" width="780" height="1688" loading="lazy" decoding="async" alt="Benchmate’s Records screen: the best weight and reps for ten exercises, from back squat to Romanian deadlift.">
+            </picture>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="wrap">
+        <h2 id="about-title">About</h2>
+        <p class="lead">I’m a Senior Software Developer at Nasdaq Verafin, in the Toronto area. I’ve spent 7+ years building data, cloud and customer-facing software, including two years as a Product Owner working directly with banks.</p>
+        <dl class="facts">
+          <div>
+            <dt>Experience</dt>
+            <dd>
+              <ul>
+                <li>Senior Software Developer, Nasdaq Verafin <span>2023 to present</span></li>
+                <li>Product Owner, Verafin <span>2021 to 2023</span></li>
+                <li>Software Developer, Verafin <span>2019 to 2021</span></li>
+              </ul>
+            </dd>
+          </div>
+          <div>
+            <dt>Skills</dt>
+            <dd>Java, Python, TypeScript, SQL, React, Next.js, AWS, Terraform</dd>
+          </div>
+          <div>
+            <dt>Education</dt>
+            <dd>B.Sc., Memorial University of Newfoundland, 2019</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer class="contact" id="contact">
+    <div class="wrap">
+      <h2>Contact</h2>
+      <ul>
+        <li><a href="https://linkedin.com/in/husseinparpia">LinkedIn</a></li>
+        <li><a href="https://github.com/hparpia8">GitHub</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
