@@ -4,6 +4,7 @@
 /* Hallmark · pre-emit critique: P4 H5 E4 S4 R5 V4 · weakest: S, a name and a line could be anyone; the sentence is the owner's own */
 /* Hallmark · waive 47b · one phone frame per project screen, a real screenshot in each · the brief asks for a phone on every project screen */
 /* Hallmark · waive 77 · the opening holds the name, one sentence and four app icons · the brief fixes the opening to a name and its icon row */
+/* Hallmark · waive 79 · the opening is centred in the screen, so the space above and below it is even · it stays pinned while the projects slide over it */
 
 :root {
   color-scheme: light dark;
@@ -198,7 +199,9 @@ p { text-wrap: pretty; }
   justify-items: start;
   padding-block: var(--space-section);
 }
-.project .lead { margin-top: var(--space-lg); }
+/* Sized so an app's name and its line each hold one row on a phone. */
+.project h2 { font-size: clamp(2rem, 7vw + 0.7rem, 4.75rem); }
+.project .lead { max-width: none; margin-top: var(--space-md); font-size: clamp(1rem, 3.9vw + 0.2rem, 1.75rem); text-wrap: balance; }
 
 .button {
   display: inline-flex;
@@ -279,6 +282,7 @@ p { text-wrap: pretty; }
   }
   /* Sized from the screen's height so a whole phone always fits. */
   .phone { width: clamp(270px, 38svh, 380px); }
+  .project h2 { font-size: clamp(3rem, 5vw + 0.4rem, 4.75rem); }
   .about .wrap { padding-block: var(--space-section); }
   .facts { margin-top: var(--space-2xl); }
   .facts > div { grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); }
@@ -296,44 +300,16 @@ p { text-wrap: pretty; }
 
 /* Scroll motion
    scroll.js adds .motion only when the visitor allows motion and the screen is
-   tall enough; without it the page above stands on its own. Each .scene is a
-   timeline that runs from 0% (its top meets the bottom of the screen) to 100%
-   (its bottom leaves the top). Browsers with scroll-driven animations run it
-   themselves; for the others scroll.js sets --p, from 0 to 1, on each scene.
-   Scrolling itself is never touched. */
-.ground { display: none; }
+   tall enough; without it the page above stands on its own. These rules pin each
+   screen in place; scroll.js then moves and fades what is on it. */
+.motion .opening { position: sticky; top: var(--bar-height); }
+.motion .opening > .wrap { transform-origin: 50% 40%; will-change: transform, opacity; }
 
-/* Without the inset, scroll-padding would shorten the timeline. */
-.motion .scene { view-timeline: --scene block; view-timeline-inset: 0px; }
-.motion .opening > .wrap,
-.motion .backdrop,
-.motion .copy,
-.motion .phone {
-  animation-duration: auto;
-  animation-timing-function: linear;
-  animation-fill-mode: both;
-  animation-timeline: --scene;
-}
-.motion.scripted .opening > .wrap,
-.motion.scripted .backdrop,
-.motion.scripted .copy,
-.motion.scripted .phone {
-  animation-duration: 1s;
-  animation-play-state: paused;
-  animation-delay: calc(var(--p, 0) * -1s);
-}
-
-.motion .opening > .wrap { animation-name: recede; transform-origin: 50% 40%; }
-
-/* One ground behind all four projects; it changes colour between them. */
 .motion .projects { position: relative; }
+.ground { display: none; }
 .motion .ground { display: block; position: absolute; inset: 0; }
-.motion .backdrop {
-  position: sticky;
-  top: var(--bar-height);
-  height: 100lvh;
-  animation-name: ground;
-}
+.motion .backdrop { position: sticky; top: var(--bar-height); height: 100lvh; }
+.backdrop > * { position: absolute; inset: 0; }
 
 .motion .project { position: relative; height: 240svh; background: none; }
 .motion .stage {
@@ -347,59 +323,20 @@ p { text-wrap: pretty; }
 }
 .motion .copy,
 .motion .phone { grid-area: 1 / 1; }
-.motion .copy { padding-top: var(--space-md); animation-name: copy; }
+.motion .copy { padding-top: var(--space-md); }
 .motion .phone {
   align-self: center;
   width: min(100%, 340px, calc((100svh - var(--bar-height) - 2 * var(--space-md)) * 0.455));
-  animation-name: phone;
 }
-/* A link reached by keyboard is always visible, wherever the scene is. */
-.motion .copy:focus-within { z-index: 1; animation: none; }
 
 @media (min-width: 56rem) {
   .motion .stage { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; }
-  .motion .copy { padding-top: 0; animation-name: copy-wide; }
-  .motion .phone { grid-column: 2; width: min(100%, 380px, calc((100svh - var(--bar-height) - 2 * var(--space-xl)) * 0.455)); animation-name: phone-wide; }
-}
-
-@keyframes recede {
-  0%, 54% { opacity: 1; transform: none; }
-  90%, 100% { opacity: 0; transform: scale(0.8); }
-}
-/* A scene is pinned from 29% to 71%. On a phone the words come first, then the
-   app rises over them. */
-@keyframes copy {
-  0%, 18% { opacity: 0; transform: translateY(32px); }
-  26%, 44% { opacity: 1; transform: none; }
-  53%, 100% { opacity: 0; transform: translateY(-48px); }
-}
-@keyframes phone {
-  0%, 40% { transform: translateY(max(46svh, 312px)); }
-  58%, 100% { transform: none; }
-}
-@keyframes copy-wide {
-  0%, 18% { opacity: 0; transform: translateY(48px); }
-  27%, 62% { opacity: 1; transform: none; }
-  70%, 100% { opacity: 0; transform: translateY(-48px); }
-}
-@keyframes phone-wide {
-  0% { transform: translateY(24svh) scale(0.8); }
-  42%, 66% { transform: none; }
-  100% { transform: scale(0.88); }
-}
-/* The stops sit between one scene's pin ending and the next one's starting. */
-@keyframes ground {
-  0%, 23.4% { background-color: var(--kahawa-ground); }
-  28.6%, 46% { background-color: var(--dough-ground); }
-  51.2%, 68.7% { background-color: var(--benchmate-ground); }
-  73.9%, 100% { background-color: var(--lastcard-ground); }
+  .motion .copy { padding-top: 0; }
+  .motion .phone { grid-column: 2; width: min(100%, 380px, calc((100svh - var(--bar-height) - 2 * var(--space-xl)) * 0.455)); }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .motion * { animation: none; }
 }
 
 /* 404 */
