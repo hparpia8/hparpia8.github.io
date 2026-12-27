@@ -5,6 +5,7 @@
 /* Hallmark · waive 47b · one phone frame per project screen, a real screenshot in each · the brief asks for a phone on every project screen */
 /* Hallmark · waive 77 · the opening holds the name, one sentence and four app icons · the brief fixes the opening to a name and its icon row */
 /* Hallmark · waive 79 · the opening is centred in the screen, so the space above and below it is even · it stays pinned while the projects slide over it */
+/* Hallmark · waive 59 · Contact follows About after one normal gap · the owner asked for the extra space to go */
 
 :root {
   color-scheme: light dark;
@@ -240,7 +241,7 @@ p { text-wrap: pretty; }
 
 /* About. Painted over the last phone's shadow. */
 .about { position: relative; background: var(--color-paper); }
-.about .wrap { padding-block: var(--space-xl) var(--space-2xl); }
+.about .wrap { padding-block: var(--space-xl) 0; }
 .about .lead { max-width: 46ch; margin-top: var(--space-lg); }
 .facts { margin-top: var(--space-xl); }
 .facts > div {
@@ -255,8 +256,7 @@ p { text-wrap: pretty; }
 .facts span { color: var(--color-muted); }
 
 /* Contact */
-.contact { border-top: 1px solid var(--color-rule); }
-.contact .wrap { padding-block: var(--space-section); }
+.contact .wrap { padding-block: var(--space-2xl) var(--space-section); }
 .contact ul { display: flex; flex-wrap: wrap; gap: var(--space-sm) var(--space-xl); margin-top: var(--space-lg); }
 .contact a {
   display: inline-flex;
@@ -283,7 +283,8 @@ p { text-wrap: pretty; }
   /* Sized from the screen's height so a whole phone always fits. */
   .phone { width: clamp(270px, 38svh, 380px); }
   .project h2 { font-size: clamp(3rem, 5vw + 0.4rem, 4.75rem); }
-  .about .wrap { padding-block: var(--space-section); }
+  .project .lead { font-size: clamp(1.25rem, 1.2vw + 0.5rem, 1.75rem); }
+  .about .wrap { padding-block: var(--space-section) 0; }
   .facts { margin-top: var(--space-2xl); }
   .facts > div { grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); }
   .facts li { grid-template-columns: minmax(0, 1fr) auto; }
@@ -300,39 +301,163 @@ p { text-wrap: pretty; }
 
 /* Scroll motion
    scroll.js adds .motion only when the visitor allows motion and the screen is
-   tall enough; without it the page above stands on its own. These rules pin each
-   screen in place; scroll.js then moves and fades what is on it. */
-.motion .opening { position: sticky; top: var(--bar-height); }
-.motion .opening > .wrap { transform-origin: 50% 40%; will-change: transform, opacity; }
+   tall enough; without it the page above stands on its own.
+
+   Each project pins under the bar for a while. Its words fade in and out, and
+   its phone keeps moving at the page's own speed, slows to rest, and picks that
+   speed up again as the screen leaves, so it never stops or starts dead.
+
+   Only transform and opacity change, so the browser can run it all off the main
+   thread. Distances are in screens (--screen) from the point where the project
+   pins (exit-crossing 0%). None depends on the live height of the window, which
+   changes when a phone's browser bar hides. */
+.ground { display: none; }
+
+.motion {
+  --screen: calc(100svh - var(--bar-height));
+
+  /* From and to, in screens. Named after the keyframes they belong to. */
+  --recede: 0 1;
+  --cover: -0.95 -0.45;
+  --words: -0.6 0.36;
+  --land: 0 0.16;
+  --phone: 0 1.5;
+  --words-wide: -0.6 1.05;
+  --words-out: 0.08 0.36;
+  --phone-wide: 0 1.1;
+}
+
+.motion .opening { position: sticky; top: var(--stick, var(--bar-height)); }
+.motion .opening > .wrap {
+  transform-origin: 50% 40%;
+  animation: recede 1s linear both;
+  animation-timeline: scroll(root);
+  animation-range: 0 var(--screen);
+  will-change: transform, opacity;
+}
 
 .motion .projects { position: relative; }
-.ground { display: none; }
-.motion .ground { display: block; position: absolute; inset: 0; }
-.motion .backdrop { position: sticky; top: var(--bar-height); height: 100lvh; }
-.backdrop > * { position: absolute; inset: 0; }
+.motion .project {
+  position: relative;
+  height: calc(var(--screen) * 2.5);
+  background: none;
+  view-timeline: --project block;
+  view-timeline-inset: var(--bar-height) 0px;
+}
 
-.motion .project { position: relative; height: 240svh; background: none; }
+/* Each ground starts a screen early, behind the project before it, and lasts
+   until the next one has covered it. */
+.motion .ground { display: block; position: absolute; z-index: -1; inset: calc(var(--screen) * -1) 0 -100lvh; }
+.motion .project:first-of-type .ground { top: 0; }
+.motion .project:last-of-type .ground { bottom: 0; }
+.motion .projects { isolation: isolate; }
+.ground > div { position: sticky; top: var(--bar-height); height: 100lvh; background: var(--ground); }
+.motion .project:not(:first-of-type) .ground > div {
+  animation: cover 1s ease-in-out both;
+  animation-timeline: --project;
+  animation-range: exit-crossing calc(var(--screen) * -0.95) exit-crossing calc(var(--screen) * -0.45);
+  will-change: opacity;
+}
+
 .motion .stage {
   position: sticky;
   top: var(--bar-height);
   grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   align-items: start;
-  height: calc(100svh - var(--bar-height));
+  height: var(--screen);
   min-height: 0;
   padding-block: var(--space-md);
 }
 .motion .copy,
 .motion .phone { grid-area: 1 / 1; }
-.motion .copy { padding-top: var(--space-md); }
+.motion .copy {
+  padding-top: var(--space-md);
+  animation: words 1s linear both, land 1s cubic-bezier(0.3333, 0.6667, 0.6667, 1) both;
+  animation-timeline: --project;
+  animation-range:
+    exit-crossing calc(var(--screen) * -0.6) exit-crossing calc(var(--screen) * 0.36),
+    exit-crossing 0% exit-crossing calc(var(--screen) * 0.16);
+  will-change: transform, opacity;
+}
+/* The first project slides over the opening with its words already there. */
+.motion .project:first-of-type .copy {
+  animation-name: words-out, land;
+  animation-range:
+    exit-crossing calc(var(--screen) * 0.08) exit-crossing calc(var(--screen) * 0.36),
+    exit-crossing 0% exit-crossing calc(var(--screen) * 0.16);
+}
 .motion .phone {
+  --drop: max(var(--screen) * 0.62, var(--clear, 0px));
   align-self: center;
-  width: min(100%, 340px, calc((100svh - var(--bar-height) - 2 * var(--space-md)) * 0.455));
+  width: min(100%, 340px, calc((var(--screen) - 2 * var(--space-md)) * 0.455));
+  animation: phone 1s linear both;
+  animation-timeline: --project;
+  animation-range: exit-crossing 0% exit-crossing calc(var(--screen) * 1.5);
+  will-change: transform;
 }
 
 @media (min-width: 56rem) {
+  .motion .project { height: calc(var(--screen) * 2.1); }
   .motion .stage { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; }
-  .motion .copy { padding-top: 0; }
-  .motion .phone { grid-column: 2; width: min(100%, 380px, calc((100svh - var(--bar-height) - 2 * var(--space-xl)) * 0.455)); }
+  .motion .copy {
+    padding-top: 0;
+    animation-name: words-wide, land;
+    animation-range:
+      exit-crossing calc(var(--screen) * -0.6) exit-crossing calc(var(--screen) * 1.05),
+      exit-crossing 0% exit-crossing calc(var(--screen) * 0.16);
+  }
+  .motion { --words-out: 0.8 1.05; }
+  .motion .project:first-of-type .copy {
+    animation-range:
+      exit-crossing calc(var(--screen) * 0.8) exit-crossing calc(var(--screen) * 1.05),
+      exit-crossing 0% exit-crossing calc(var(--screen) * 0.16);
+  }
+  .motion .phone {
+    grid-column: 2;
+    width: min(100%, 380px, calc((var(--screen) - 2 * var(--space-xl)) * 0.455));
+    animation-name: phone-wide;
+    animation-range: exit-crossing 0% exit-crossing calc(var(--screen) * 1.1);
+  }
+}
+
+/* Without scroll-driven animations, scroll.js sets each one's position. */
+.scripted .opening > .wrap,
+.scripted .copy,
+.scripted .phone,
+.scripted .ground > div {
+  animation-timeline: auto !important;
+  animation-range: normal !important;
+  animation-play-state: paused !important;
+}
+
+@keyframes recede {
+  0% { opacity: 1; transform: none; animation-timing-function: ease-in-out; }
+  75% { opacity: 0; }
+  100% { opacity: 0; transform: scale(0.88); }
+}
+@keyframes cover { from { opacity: 0; } to { opacity: 1; } }
+@keyframes land { from { transform: translateY(calc(var(--screen) * 0.08)); } to { transform: none; } }
+@keyframes words-out { from { opacity: 1; animation-timing-function: ease-in-out; } to { opacity: 0; } }
+@keyframes words {
+  0% { opacity: 0; animation-timing-function: ease-in-out; }
+  33%, 72% { opacity: 1; animation-timing-function: ease-in-out; }
+  100% { opacity: 0; }
+}
+@keyframes words-wide {
+  0% { opacity: 0; animation-timing-function: ease-in-out; }
+  19%, 84% { opacity: 1; animation-timing-function: ease-in-out; }
+  100% { opacity: 0; }
+}
+/* Slows to rest over the first stretch, rests, then leaves at the page's speed. */
+@keyframes phone {
+  0% { transform: translateY(var(--drop)); animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1); }
+  80%, 86.667% { transform: none; animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0.3333); }
+  100% { transform: translateY(calc(var(--screen) * -0.1)); }
+}
+@keyframes phone-wide {
+  0% { transform: translateY(calc(var(--screen) * 0.32)); animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1); }
+  60%, 80% { transform: none; animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0.3333); }
+  100% { transform: translateY(calc(var(--screen) * -0.11)); }
 }
 
 @media (prefers-reduced-motion: no-preference) {
