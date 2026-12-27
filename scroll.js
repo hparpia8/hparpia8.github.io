@@ -7,18 +7,41 @@
   const wanted = matchMedia('(prefers-reduced-motion: no-preference) and (min-width: 20em) and (min-height: 33em)')
   const native = CSS.supports('animation-timeline: view()') && CSS.supports('animation-range: exit-crossing 0% exit-crossing 100%')
 
+  // Kept here because reading wanted.matches while scrolling can swallow its
+  // change event.
+  let moving
   const toggle = () => {
-    root.classList.toggle('motion', wanted.matches)
-    root.classList.toggle('scripted', wanted.matches && !native)
+    moving = wanted.matches
+    root.classList.toggle('motion', moving)
+    root.classList.toggle('scripted', moving && !native)
   }
   toggle()
-  root.classList.add('at-opening')
+  // The car waits for all its parts, so its wheels never show without it.
+  root.classList.add('car-waits')
+
+  // The bar, and the browser's own toolbar, match the cream opening while it is
+  // under them.
+  const metas = [...document.querySelectorAll('meta[name="theme-color"]')].map((el) => [el, el.content])
+  const cream = getComputedStyle(root).getPropertyValue('--opening-ground').trim()
+  const atOpening = (is) => {
+    root.classList.toggle('at-opening', is)
+    for (const [el, colour] of metas) el.content = is ? cream : colour
+  }
+  atOpening(true)
 
   addEventListener('DOMContentLoaded', () => {
     const opening = document.querySelector('.opening')
     const pin = document.querySelector('.pin')
     const scenes = [...document.querySelectorAll('.project')]
     if (!pin || !scenes.length) return
+
+    const parts = [
+      ...[...document.querySelectorAll('.car img')].map((img) => img.src),
+      ...[...document.querySelectorAll('.wheel u')].map((el) => getComputedStyle(el).backgroundImage.slice(5, -2)),
+    ].map((src) => Object.assign(new Image(), { src }).decode())
+    // Shown anyway if a part fails or takes too long.
+    Promise.race([Promise.allSettled(parts), new Promise((done) => setTimeout(done, 5000))])
+      .then(() => root.classList.remove('car-waits'))
 
     for (const scene of scenes) {
       const ground = document.createElement('div')
@@ -32,7 +55,8 @@
     let starts = []
     let played = []
     const measure = () => {
-      if (!wanted.matches) return
+      played = []
+      if (!moving) return
       const bar = parseFloat(getComputedStyle(scenes[0].querySelector('.stage')).top)
       const screen = scenes[0].querySelector('.stage').offsetHeight
       starts = scenes.map((scene) => {
@@ -61,36 +85,37 @@
     let queued = false
     const play = () => {
       queued = false
+      if (!moving) return
       for (const { animation, endTime, from, length } of played) {
+        if (animation.playState === 'idle') continue
         const time = Math.min(1, Math.max(0, (scrollY - from) / length)) * endTime
         if (animation.currentTime !== time) animation.currentTime = time
       }
     }
     if (!native) {
       addEventListener('scroll', () => {
-        if (queued || !wanted.matches) return
+        if (queued || !moving) return
         queued = true
         requestAnimationFrame(play)
       }, { passive: true })
     }
 
-    // The bar matches the opening's cream while the opening is under it.
     const height = getComputedStyle(root).getPropertyValue('--bar-height').trim()
     new IntersectionObserver(([entry]) => {
-      root.classList.toggle('at-opening', entry.isIntersecting)
+      atOpening(entry.isIntersecting)
     }, { rootMargin: `-${height} 0px 0px` }).observe(opening)
 
-    // A link reached by keyboard brings its own screen back into view.
+    // A project's link reached by keyboard brings its own screen back into view.
     document.querySelector('main').addEventListener('focusin', (event) => {
-      if (!wanted.matches || !event.target.matches(':focus-visible')) return
+      if (!moving || !event.target.matches(':focus-visible')) return
       const scene = scenes.findIndex((s) => s.contains(event.target))
-      if (scene < 0 && !opening.contains(event.target)) return
-      requestAnimationFrame(() => scrollTo({ top: Math.ceil(starts[scene] ?? 0), behavior: 'instant' }))
+      if (scene < 0) return
+      requestAnimationFrame(() => scrollTo({ top: Math.ceil(starts[scene]), behavior: 'instant' }))
     })
 
     // Have every screenshot ready before its scene, not during it.
     const prepare = () => {
-      if (!wanted.matches) return
+      if (!moving) return
       for (const scene of scenes) {
         const img = scene.querySelector('img')
         img.loading = 'eager'

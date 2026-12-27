@@ -1,12 +1,3 @@
-/* Hallmark · shape: Four Shopfronts · genre: modern-minimal · theme: custom · job: try · idea: "each app gets one full screen in its own colour" · vibe: "large type, calm, one idea a screen"
- * paper: oklch(98.5% 0.003 60), cream opening · accent: none on neutral screens, the app's own colour on its screen · display: system-ui · body: system-ui · hero: six drifting objects over the name, one line and the app icons · nav: name left, three links right · footer: contact links in two rows, each with its logo · imagery: the product, captured · signature: one phone at a time rises on a ground that turns into the next app's colour
- * axes: light/system-sans/warm · posture: full palette · contrast: pass · fold: pass · modes: light+dark · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H5 E4 S4 R5 V4 · weakest: S, a name and a line could be anyone; the sentence is the owner's own */
-/* Hallmark · waive 47b · one phone frame per project screen, a real screenshot in each · the brief asks for a phone on every project screen */
-/* Hallmark · waive 77 · the opening holds the name, one sentence and four app icons · the brief fixes the opening to a name and its icon row */
-/* Hallmark · waive 24b · 14px and 18px gaps under the name · taken as they are from the opening the owner approved */
-/* Hallmark · waive 59 · Contact follows About after one normal gap · the owner asked for the extra space to go */
-
 :root {
   color-scheme: light dark;
 
@@ -226,6 +217,8 @@ p { text-wrap: pretty; }
 /* Each wheel is a strip of 12 frames, a fifth of a turn: one spoke. The outer
    matrix flattens a round wheel to the angle it is seen from and the inner one
    undoes that, so the sway between them is a true turn. */
+.car { transition: opacity 200ms ease-out; }
+.car-waits .car { opacity: 0; }
 .shell { position: relative; }
 .wheel { position: absolute; }
 .wheel b, .wheel img { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -388,6 +381,9 @@ p { text-wrap: pretty; }
   --phone: 0 1.5;
   --words-wide: -0.6 1.05;
   --words-out: 0.08 0.36;
+  --tap: -0.6 0.36;
+  --tap-wide: -0.6 1.05;
+  --tap-out: 0.08 0.36;
   --phone-wide: 0 1.1;
 }
 
@@ -474,12 +470,22 @@ p { text-wrap: pretty; }
     exit-crossing 0% exit-crossing calc(var(--screen) * 0.16);
   will-change: transform, opacity;
 }
+/* A button can't be tapped while its words are faded out. */
+.motion .button {
+  animation: tap 1s linear both;
+  animation-timeline: --project;
+  animation-range: exit-crossing calc(var(--screen) * -0.6) exit-crossing calc(var(--screen) * 0.36);
+}
 /* The first project follows the opening with its words already there. */
 .motion .project:first-of-type .copy {
   animation-name: words-out, land;
   animation-range:
     exit-crossing calc(var(--screen) * 0.08) exit-crossing calc(var(--screen) * 0.36),
     exit-crossing 0% exit-crossing calc(var(--screen) * 0.16);
+}
+.motion .project:first-of-type .button {
+  animation-name: tap-out;
+  animation-range: exit-crossing calc(var(--screen) * 0.08) exit-crossing calc(var(--screen) * 0.36);
 }
 .motion .phone {
   --drop: max(var(--screen) * 0.62, var(--clear, 0px));
@@ -501,11 +507,18 @@ p { text-wrap: pretty; }
       exit-crossing calc(var(--screen) * -0.6) exit-crossing calc(var(--screen) * 1.05),
       exit-crossing 0% exit-crossing calc(var(--screen) * 0.16);
   }
-  .motion { --words-out: 0.8 1.05; }
+  .motion { --words-out: 0.8 1.05; --tap-out: 0.8 1.05; }
   .motion .project:first-of-type .copy {
     animation-range:
       exit-crossing calc(var(--screen) * 0.8) exit-crossing calc(var(--screen) * 1.05),
       exit-crossing 0% exit-crossing calc(var(--screen) * 0.16);
+  }
+  .motion .button {
+    animation-name: tap-wide;
+    animation-range: exit-crossing calc(var(--screen) * -0.6) exit-crossing calc(var(--screen) * 1.05);
+  }
+  .motion .project:first-of-type .button {
+    animation-range: exit-crossing calc(var(--screen) * 0.8) exit-crossing calc(var(--screen) * 1.05);
   }
   .motion .phone {
     grid-column: 2;
@@ -520,6 +533,7 @@ p { text-wrap: pretty; }
 .scripted .win img,
 .scripted .wheel u,
 .scripted .copy,
+.scripted .button,
 .scripted .phone,
 .scripted .ground > div {
   animation-timeline: auto !important;
@@ -575,6 +589,9 @@ p { text-wrap: pretty; }
 @keyframes cover { from { opacity: 0; } to { opacity: 1; } }
 @keyframes land { from { transform: translateY(calc(var(--screen) * 0.08)); } to { transform: none; } }
 @keyframes words-out { from { opacity: 1; animation-timing-function: ease-in-out; } to { opacity: 0; } }
+@keyframes tap { 0%, 6% { pointer-events: none; } 6.01%, 95% { pointer-events: auto; } 95.01%, 100% { pointer-events: none; } }
+@keyframes tap-wide { 0%, 3% { pointer-events: none; } 3.01%, 97% { pointer-events: auto; } 97.01%, 100% { pointer-events: none; } }
+@keyframes tap-out { 0%, 82% { pointer-events: auto; } 82.01%, 100% { pointer-events: none; } }
 @keyframes words {
   0% { opacity: 0; animation-timing-function: ease-in-out; }
   33%, 72% { opacity: 1; animation-timing-function: ease-in-out; }
